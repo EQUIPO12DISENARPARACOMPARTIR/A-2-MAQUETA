@@ -1,0 +1,330 @@
+:root{
+  --bg:#0f4f44;
+  --bg2:#083c34;
+  --gold:#f2c861;
+  --white:#ffffff;
+  --card: rgba(0,0,0,.14);
+  --card2: rgba(0,0,0,.22);
+  --border: rgba(255,255,255,.18);
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  font-family: Arial, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  line-height: 1.6;
+}
+
+/* =========================
+   Accesibilidad
+========================= */
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:10px;
+  background:#FFD54F;
+  color:#000;
+  padding:10px 14px;
+  border-radius:10px;
+  z-index:9999;
+}
+.skip-link:focus{ left:10px; }
+
+:focus-visible{
+  outline:3px solid #FFD54F;
+  outline-offset:4px;
+}
+
+.sr-live{
+  margin-top:8px;
+  color:#fff;
+  font-size:14px;
+}
+
+/* =========================
+   Topbar
+========================= */
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 10px 14px;
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(6px);
+}
+
+.brand{
+  font-weight:800;
+  letter-spacing:.5px;
+  color: var(--white);
+}
+
+.top-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+/* Botones */
+.btn{
+  border:none;
+  cursor:pointer;
+  font-weight:700;
+  padding:10px 12px;
+  border-radius:12px;
+  background: var(--gold);
+  color:#1b1b1b;
+}
+
+.btn:hover{ filter: brightness(1.03); }
+
+.btn-outline{
+  background:transparent;
+  color: var(--white);
+  border:1px solid rgba(255,255,255,.35);
+}
+
+.btn-small{
+  padding:8px 10px;
+  border-radius:10px;
+}
+
+.btn-big{
+  padding:14px 16px;
+  border-radius:14px;
+  font-size:16px;
+}
+
+/* Botón voz (si lo usas) */
+.voice-btn{
+  background:#1f9d8b;
+  color:white;
+  border:none;
+  padding:10px 14px;
+  font-size:16px;
+  cursor:pointer;
+  border-radius:10px;
+}
+.voice-btn.listening{
+  background:#d4a100;
+  color:black;
+}
+
+/* Controles texto A+/A- */
+.text-controls button{
+  margin-left:5px;
+  padding:6px 10px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+}
+
+/* =========================
+   Menú lateral (side)
+========================= */
+.side{
+  position: fixed;
+  top:0;
+  right:-320px;
+  width: 300px;
+  height: 100vh;
+  background: rgba(0,0,0,.88);
+  z-index: 40;
+  transition: right .25s ease;
+  padding: 14px;
+}
+
+.side.open{ right:0; }
+
+.side-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.side-title{
+  color:#fff;
+  font-weight:900;
+  letter-spacing:.6px;
+}
+
+.side-nav{
+  margin-top: 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.navbtn{
+  width:100%;
+  text-align:left;
+  cursor:pointer;
+  background: rgba(242,200,97,.12);
+  border: 1px solid rgba(242,200,97,.25);
+  color:#fff;
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:800;
+}
+.navbtn:hover{ background: rgba(255,255,255,.08); }
+
+.backdrop{
+  position: fixed;
+  inset:0;
+  background: rgba(0,0,0,.45);
+  z-index: 30;
+}
+
+/* =========================
+   Contenedor principal
+========================= */
+.wrap{
+  max-width: 1000px;
+  margin:0 auto;
+  padding: 12px;
+}
+
+.section{
+  margin: 14px 0;
+}
+
+.fullimg{
+  width:100%;
+  display:block;
+  border-radius:16px;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+/* Botones del “principal” (cuadros) */
+.menu-clean{
+  display:grid;
+  gap:12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  margin-top: 14px;
+}
+
+/* =========================
+   Acordeón Beneficios
+========================= */
+.accordion{
+  margin-top: 12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.acc-item{
+  background: var(--card);
+  border-radius: 14px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.acc-btn{
+  width:100%;
+  background:transparent;
+  border:none;
+  color:#fff;
+  padding: 14px 14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  font-weight:900;
+  text-align:left;
+  gap: 12px;
+}
+
+.acc-icon{
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#0f6b5b;
+  font-size:22px;
+  font-weight:bold;
+  flex: 0 0 auto;
+}
+
+/* ✅ FIX: el panel se controla con el atributo hidden */
+.acc-panel[hidden]{ display:none !important; }
+
+.acc-panel{
+  display:block;
+  padding: 12px 14px 16px;
+  background: var(--card2);
+  border-top: 1px solid rgba(255,255,255,.10);
+  color:#fff;
+}
+
+.acc-panel p{ margin: 10px 0; }
+
+.acc-img{
+  width:100%;
+  max-width: 900px;
+  display:block;
+  margin: 14px auto 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+/* =========================
+   Alto contraste
+========================= */
+.high-contrast{
+  background:#000 !important;
+  color:#fff !important;
+}
+
+.high-contrast .topbar{
+  background:#111 !important;
+}
+
+.high-contrast .acc-item{
+  background:#111 !important;
+}
+
+.high-contrast .acc-panel{
+  background:#111 !important;
+}
+
+.high-contrast .acc-icon{
+  background:#FFD54F !important;
+  color:#000 !important;
+}
+
+.high-contrast .navbtn{
+  border-color:#FFD54F;
+}
+
+/* =========================
+   Reduce motion
+========================= */
+@media (prefers-reduced-motion: reduce){
+  *{
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
+  }
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 520px){
+  .side{ width: 90vw; right:-95vw; }
+}
+
+

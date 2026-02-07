@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Humani HHR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Saltar contenido (accesibilidad) -->
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="brand">Humani HHR</div>
+
+    <div class="top-actions">
+      <button id="btnMenu" class="btn btn-outline" aria-controls="side" aria-expanded="false">☰ Menú</button>
+      <button id="btnVoice" class="btn">🎙️ Voz</button>
+
+      <div class="text-controls" aria-label="Controles de tamaño de texto">
+        <button type="button" class="btn btn-small" id="btnPlus">A+</button>
+        <button type="button" class="btn btn-small" id="btnMinus">A-</button>
+      </div>
+
+      <button type="button" id="btnContrast" class="btn btn-outline" aria-pressed="false">Alto contraste</button>
+    </div>
+
+    <div id="voice-status" class="sr-live" aria-live="polite"></div>
+  </header>
+
+  <!-- Menú lateral -->
+  <aside id="side" class="side" aria-label="Menú de navegación">
+    <div class="side-head">
+      <div class="side-title">MENÚ</div>
+      <button id="btnClose" class="btn btn-small" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <nav class="side-nav">
+      <button class="navbtn" data-go="portada">Portada</button>
+      <button class="navbtn" data-go="principal">Principal</button>
+      <button class="navbtn" data-go="quienes">Quiénes somos</button>
+      <button class="navbtn" data-go="enfoque">Nuestro enfoque</button>
+      <button class="navbtn" data-go="mision">Misión y visión</button>
+      <button class="navbtn" data-go="beneficios">Beneficios</button>
+      <button class="navbtn" data-go="contacto">Contacto</button>
+    </nav>
+  </aside>
+
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <main id="main" class="wrap">
+
+    <section id="portada" class="section">
+      <img class="fullimg" src="img/1.-PORTADA.png" alt="Portada Humani HHR" />
+      <div class="center">
+        <button class="btn btn-big" data-go="principal">IR A PRINCIPAL</button>
+      </div>
+    </section>
+
+    <section id="principal" class="section">
+      <img class="fullimg" src="img/2.-PRINCIPAL.png" alt="Página principal" />
+      <div class="menu-clean">
+        <button class="btn btn-big" data-go="quienes">QUIÉNES SOMOS</button>
+        <button class="btn btn-big" data-go="enfoque">NUESTRO ENFOQUE</button>
+        <button class="btn btn-big" data-go="mision">MISIÓN Y VISIÓN</button>
+        <button class="btn btn-big" data-go="beneficios">BENEFICIOS</button>
+        <button class="btn btn-big" data-go="contacto">CONTACTO</button>
+      </div>
+    </section>
+
+    <section id="quienes" class="section">
+      <img class="fullimg" src="img/3.-QUIENES SOMOS.png" alt="Quiénes somos" />
+    </section>
+
+    <section id="enfoque" class="section">
+      <img class="fullimg" src="img/4.-NUESTRO ENFOQUE.png" alt="Nuestro enfoque" />
+    </section>
+
+    <section id="mision" class="section">
+      <img class="fullimg" src="img/5.-MISION Y VISION.png" alt="Misión y visión" />
+    </section>
+
+    <section id="beneficios" class="section">
+  <img class="fullimg" src="img/6.-BENEFICIOS.png" alt="Beneficios" />
+
+  <div class="accordion">
+
+    <!-- ====== ITEM 1 ====== -->
+    <div class="acc-item">
+      <button class="acc-btn" id="acc-btn-1" type="button" aria-expanded="false" aria-controls="panel-1">
+        <span>1.- OPTIMIZACIÓN DEL RECLUTAMIENTO: MEJORA DE LA EFICIENCIA</span>
+        <span class="acc-icon" aria-hidden="true">+</span>
+      </button>
+
+      <div id="panel-1" class="acc-panel" role="region" aria-labelledby="acc-btn-1" hidden>
+        <img class="acc-img" src="img/7-optimizacion-reclutamiento.png" alt="Detalle: Optimización del reclutamiento" />
+      </div>
+    </div>
+
+    <!-- ====== ITEM 2 ====== -->
+    <div class="acc-item">
+      <button class="acc-btn" id="acc-btn-2" type="button" aria-expanded="false" aria-controls="panel-2">
+        <span>2.- EFICIENCIA EN LA PRE-CAPACITACIÓN E INCORPORACIÓN DEL PERSONAL</span>
+        <span class="acc-icon" aria-hidden="true">+</span>
+      </button>
+
+      <div id="panel-2" class="acc-panel" role="region" aria-labelledby="acc-btn-2" hidden>
+        <img class="acc-img" src="img/8.-EFICIENCIA.png" alt="Detalle: Eficiencia en la pre-capacitación" />
+      </div>
+    </div>
+
+    <!-- ====== ITEM 3 ====== -->
+    <div class="acc-item">
+      <button class="acc-btn" id="acc-btn-3" type="button" aria-expanded="false" aria-controls="panel-3">
+        <span>3.- RETENCIÓN DE EMPLEADOS CUMPLIENDO EL CÓDIGO ESFUERZO MÍNIMO</span>
+        <span class="acc-icon" aria-hidden="true">+</span>
+      </button>
+
+      <div id="panel-3" class="acc-panel" role="region" aria-labelledby="acc-btn-3" hidden>
+        <img class="acc-img" src="img/9.-RETENCION.png" alt="Detalle: Retención de empleados" />
+      </div>
+    </div>
+
+    <!-- ====== ITEM 4 ====== -->
+    <div class="acc-item">
+      <button class="acc-btn" id="acc-btn-4" type="button" aria-expanded="false" aria-controls="panel-4">
+        <span>4.- FORMACIÓN Y FLEXIBILIDAD DEL PERSONAL</span>
+        <span class="acc-icon" aria-hidden="true">+</span>
+      </button>
+
+      <div id="panel-4" class="acc-panel" role="region" aria-labelledby="acc-btn-4" hidden>
+        <img class="acc-img" src="img/10.-FORMACION.png" alt="Detalle: Formación y flexibilidad" />
+      </div>
+    </div>
+
+    <!-- ====== ITEM 5 ====== -->
+    <div class="acc-item">
+      <button class="acc-btn" id="acc-btn-5" type="button" aria-expanded="false" aria-controls="panel-5">
+        <span>5.- GESTIÓN Y SEGUIMIENTO CONTINUO DENTRO DE LA LÍNEA EMPRESARIAL</span>
+        <span class="acc-icon" aria-hidden="true">+</span>
+      </button>
+
+      <div id="panel-5" class="acc-panel" role="region" aria-labelledby="acc-btn-5" hidden>
+        <img class="acc-img" src="img/11.-GESTION.png" alt="Detalle: Gestión y seguimiento" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+    <section id="contacto" class="section">
+      <img class="fullimg" src="img/12.-CONTACTO.png" alt="Contacto" />
+    </section>
+
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
